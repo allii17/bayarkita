@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pembayaran PDAM | ALI PAYMENT</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<div class="wrapper">
+
+    <!-- ================= Sidebar ================= -->
+
+    <div class="sidebar">
+
+        <div class="logo">
+            <h2>
+                <i class="fa-solid fa-wallet"></i>
+                BayarKita
+            </h2>
+            <small>Bill Payment Application</small>
+        </div>
+
+        <ul>
+
+            <li>
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <h6 class="menu-title">PEMBAYARAN</h6>
+<li>
+    <a href="bayar-pln.html">
+        <i class="fa-solid fa-bolt"></i>
+        Bayar PLN
+    </a>
+</li>
+
+<li>
+    <a href="bayar-pdam.html">
+        <i class="fa-solid fa-faucet-drip"></i>
+        Bayar PDAM
+    </a>
+</li>
+
+<li class="active">
+    <a href="bayar-internet.html">
+        <i class="fa-solid fa-wifi"></i>
+        Bayar Internet
+    </a>
+</li>
+
+            <li>
+                <a href="bayar-seminar.html">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    Seminar / Event
+                </a>
+            </li>
+
+            <h6 class="menu-title">BIAYA KULIAH</h6>
+
+            <li>
+                <a href="spp.html">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    Pembayaran SPP
+                </a>
+            </li>
+
+            <h6 class="menu-title">PULSA & PAKET</h6>
+
+            <li>
+                <a href="pulsa.html">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    Isi Pulsa
+                </a>
+            </li>
+
+            <li>
+                <a href="paket.html">
+                    <i class="fa-solid fa-signal"></i>
+                    Paket Data
+                </a>
+            </li>
+
+            <h6 class="menu-title">TRANSAKSI</h6>
+
+            <li>
+                <a href="riwayat.html">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    Riwayat Transaksi
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- ================= Main ================= -->
+
+    <div class="main-content">
+
+        <!-- Navbar -->
+
+        <div class="top-navbar">
+
+    <div>
+
+        <h3>Pembayaran Internet</h3>
+
+        <small>Silakan cek dan bayar tagihan internet Anda.</small>
+
+    </div>
+
+    <div class="user-profile">
+
+        <img src="https://i.pravatar.cc/45" class="rounded-circle">
+
+        <span>Administrator</span>
+
+    </div>
+
+</div>
+
+        <!-- ================= Isi ================= -->
+
+        <div class="container-fluid mt-4">
+
+            <div class="card shadow">
+
+              <div class="card-header bg-white">
+
+    <h4>
+
+        <i class="fa-solid fa-wifi text-success"></i>
+
+        Pembayaran Tagihan Internet
+
+    </h4>
+
+</div>
+
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col-md-8">
+
+                            <label class="form-label">
+
+    Nomor Pelanggan Internet
+
+</label>
+
+<input
+    type="text"
+    class="form-control"
+    id="idPelanggan"
+    placeholder="Masukkan Nomor Pelanggan Internet">
+
+                        </div>
+
+                        <div class="col-md-4 d-flex align-items-end">
+
+                            <button
+                                class="btn btn-primary w-100"
+                                id="cekBtn">
+
+                                <i class="fa-solid fa-magnifying-glass"></i>
+
+                                Cek Tagihan
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ================= Hasil ================= -->
+
+            <div
+                class="card shadow mt-4"
+                id="hasilTagihan"
+                style="display:none;">
+
+                <div class="card-header">
+
+                    <h5>Detail Tagihan</h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <p><b>Nama Pelanggan</b></p>
+
+                            <h5 id="nama"></h5>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <p><b>Alamat</b></p>
+
+                            <h5 id="alamat"></h5>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="row">
+
+                        <div class="col-md-3">
+
+                            <p>Tagihan</p>
+
+                            <h5 id="pokok"></h5>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <p>Denda</p>
+
+                            <h5 id="denda"></h5>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <p>Total</p>
+
+                            <h4 class="text-success" id="total"></h4>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <p>Jatuh Tempo</p>
+
+                            <h5 id="tempo"></h5>
+
+                        </div>
+
+                    </div>
+
+                    <hr>
+                    <h5 class="mb-3">Pilih Metode Pembayaran</h5>
+
+<div class="form-check">
+    <input class="form-check-input" type="radio" name="metode" value="va">
+    <label class="form-check-label">
+        Virtual Account
+    </label>
+</div>
+
+<div class="form-check">
+    <input class="form-check-input" type="radio" name="metode" value="qris">
+    <label class="form-check-label">
+        QRIS
+    </label>
+</div>
+
+<div class="form-check">
+    <input class="form-check-input" type="radio" name="metode" value="teller">
+    <label class="form-check-label">
+        Bayar di Teller / Kasir
+    </label>
+</div>
+
+<div id="paymentInfo" class="mt-4"></div>
+
+<button id="bayarBtn" class="btn btn-success mt-3">
+    <i class="fa-solid fa-credit-card"></i>
+    Bayar Sekarang
+</button>
+
+</div>
+</div>
+
+<!-- ================= Modal Bukti Pembayaran ================= -->
+
+<div class="modal fade" id="strukModal" tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header bg-success text-white">
+
+                <h5 class="modal-title">
+
+                    Bukti Pembayaran
+
+                </h5>
+
+                <button
+                    class="btn-close btn-close-white"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <div id="strukArea">
+
+                    <h3 class="text-center">
+
+                        BayarKita
+
+                    </h3>
+
+                    <hr>
+
+                    <table class="table">
+
+                        <tr>
+                            <td>Nama</td>
+                            <td id="sNama"></td>
+                        </tr>
+
+                        <tr>
+                            <td>Nomor Pelanggan</td>
+                            <td id="sId"></td>
+                        </tr>
+
+                        <tr>
+                            <td>Total</td>
+                            <td id="sTotal"></td>
+                        </tr>
+
+                        <tr>
+                            <td>Metode</td>
+                            <td id="sMetode"></td>
+                        </tr>
+
+                        <tr>
+                            <td>Tanggal</td>
+                            <td id="sTanggal"></td>
+                        </tr>
+
+                        <tr>
+                            <td>Status</td>
+                            <td>
+                                <span class="badge bg-success">
+                                    BERHASIL
+                                </span>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button
+                    class="btn btn-primary"
+                    onclick="printStruk()">
+
+                    <i class="fa-solid fa-print"></i>
+
+                    Print
+
+                </button>
+
+                <button
+                    class="btn btn-danger"
+                    onclick="downloadPDF()">
+
+                    <i class="fa-solid fa-file-pdf"></i>
+
+                    Download PDF
+
+                </button>
+
+                <button
+                    class="btn btn-secondary"
+                    data-bs-dismiss="modal">
+
+                    Tutup
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- Bootstrap -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- QR Code -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<!-- jsPDF -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<!-- Data -->
+
+<script src="assets/js/data.js"></script>
+
+<!-- Script Pembayaran -->
+
+<script src="assets/js/bayar-internet.js"></script>
+<script src="assets/js/struk.js"></script>
+
+<!-- Navbar -->
+
+<script src="assets/js/navbar.js"></script>
+
+<!-- App -->
+
+<script src="assets/js/app.js"></script>
+
+</body>
+
+</html>
